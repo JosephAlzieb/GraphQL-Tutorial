@@ -1,0 +1,10 @@
+query {
+    authors {
+        id
+        name
+        country{
+            id
+            name
+        }
+    }
+}

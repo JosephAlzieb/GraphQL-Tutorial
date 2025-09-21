@@ -1,0 +1,16 @@
+type Query {
+    # Allgemeine Listen / lookups
+    books: [Book]
+    bookById(id: ID!): Book
+
+    articles: [Article]
+    articleById(id: ID!): Article
+
+    authors: [Author]
+    authorById(id: ID!): Author
+
+    # Filter / Domain-spezifisch
+    booksByAuthor(authorId: ID!): [Book]
+    articlesByAuthor(authorId: ID!): [Article]
+    authorsByCountry(countryName: String!): [Author]
+}

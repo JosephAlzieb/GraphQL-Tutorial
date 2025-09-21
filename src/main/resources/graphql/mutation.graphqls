@@ -1,0 +1,24 @@
+input AddBookInput {
+    id: ID!
+    name: String!
+    authorId: ID!
+}
+
+input AddArticleInput {
+    id: ID!
+    name: String!
+    authorId: ID!
+}
+
+input AddAuthorInput {
+    id: ID!
+    name: String!
+    countryId: ID!
+    countryName: String!
+}
+
+type Mutation {
+    addBook(input: AddBookInput!): Book
+    addArticle(input: AddArticleInput!): Article
+    addAuthor(input: AddAuthorInput!): Author
+}

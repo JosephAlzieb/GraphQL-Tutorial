@@ -1,0 +1,10 @@
+query {
+    articles {
+        id
+        name
+        author {
+            id
+            name
+        }
+    }
+}

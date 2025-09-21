@@ -1,0 +1,10 @@
+mutation ($input: AddArticleInput!) {
+    addArticle(input: $input) {
+        id
+        name
+        author {
+            id
+            name
+        }
+    }
+}
