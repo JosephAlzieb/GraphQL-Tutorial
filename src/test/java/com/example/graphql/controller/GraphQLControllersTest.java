@@ -34,6 +34,11 @@ class GraphQLControllersTest {
 
         when(authorService.findAll())
                 .thenReturn(List.of(new Author("au1", "Max", new Country("c1", "Testland"))));
+
+        when(bookService.createBook("b123", "GraphQL Testbuch", "a1")).thenReturn(new Book("b123", "GraphQL Testbuch", new Author("a1", "AuthorName", null)));
+
+        when(authorService.createAuthor("a123", "Tester", "c1", "Testland"))
+                .thenReturn(new Author("a123", "Tester", new Country("c1", "Testland")));
     }
 
 
@@ -49,8 +54,13 @@ class GraphQLControllersTest {
 
     @Test
     void testAddBook() throws Exception {
+        Map<String, Object> input = Map.of(
+                "id", "b123",
+                "name", "GraphQL Testbuch",
+                "authorId", "a1"
+        );
         graphQlTester.documentName("addBook")
-                .variable("input", new AddBookInput("b123", "GraphQL Testbuch", "a1"))
+                .variable("input", input)
                 .execute()
                 .path("addBook.id").entity(String.class).isEqualTo("b123")
                 .path("addBook.name").entity(String.class).isEqualTo("GraphQL Testbuch");
